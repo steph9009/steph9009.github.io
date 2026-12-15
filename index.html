@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<html lang="en"> <head>
+<html lang="en">
+<head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="Content-Security-Policy"
@@ -8,97 +9,280 @@
                    style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com;
                    img-src 'self' data:;
                    font-src 'self' https://cdnjs.cloudflare.com;
-                   connect-src 'none';">
-    <title data-lang-key="pageTitle">Stefano Siani - DFIR & Cybersecurity</title>
+                   connect-src 'none';
+                   base-uri 'self';
+                   form-action 'none';">
+    <meta name="referrer" content="no-referrer">
+    <title>Stefano Siani - eDiscovery | DFIR | Cybersecurity</title>
+    <meta name="description" content="Stefano Siani - eDiscovery Manager, Digital Forensics & Incident Response (DFIR) expert and Cybersecurity specialist based in Milan, Italy.">
+    <meta property="og:type" content="profile">
+    <meta property="og:title" content="Stefano Siani - eDiscovery Manager | DFIR & Cybersecurity">
+    <meta property="og:description" content="Digital Forensics, Incident Response, eDiscovery and Cybersecurity.">
+    <meta property="og:url" content="https://steph9009.github.io/">
+    <!-- <meta property="og:image" content="https://steph9009.github.io/photo.jpg"> -->
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
           integrity="sha512-Fo3rlrZj/k7ujTnHg4CGR2D7kSs0v4LLanw2qksYuRlEzO+tcaEPQogQ0KaoGN26/zrn20ImR1DfuLWnOo7aBA=="
           crossorigin="anonymous" referrerpolicy="no-referrer" />
 </head>
-<body class="dark-mode"> <div class="controls-container">
-        <button id="theme-toggle" aria-label="Toggle theme" data-lang-key-aria-label="toggleThemeLabel">🌙</button>
-        <div class="language-switcher">
-            <button id="language-toggle-en" data-lang="en" aria-label="Switch to English">🇬🇧 EN</button>
-            <button id="language-toggle-it" data-lang="it" aria-label="Switch to Italian">🇮🇹 IT</button>
+<body class="dark-mode">
+    <a class="skip-link" href="#main"><span data-l="en">Skip to content</span><span data-l="it">Vai al contenuto</span></a>
+
+    <nav class="topbar" aria-label="Main">
+        <div class="topbar-inner">
+            <a class="brand" href="#top">SS<span>.</span></a>
+            <ul class="nav-links">
+                <li><a href="#about"><span data-l="en">About</span><span data-l="it">Profilo</span></a></li>
+                <li><a href="#experience"><span data-l="en">Experience</span><span data-l="it">Esperienza</span></a></li>
+                <li><a href="#certifications"><span data-l="en">Certifications</span><span data-l="it">Certificazioni</span></a></li>
+                <li><a href="#education"><span data-l="en">Education</span><span data-l="it">Formazione</span></a></li>
+                <li><a href="#skills"><span data-l="en">Skills</span><span data-l="it">Competenze</span></a></li>
+                <li><a href="#contact"><span data-l="en">Contact</span><span data-l="it">Contatti</span></a></li>
+            </ul>
+            <div class="controls">
+                <button id="theme-toggle" type="button" aria-label="Toggle theme">☀️</button>
+                <div class="language-switcher" role="group" aria-label="Language">
+                    <button id="language-toggle-en" type="button" data-lang="en" aria-label="Switch to English">EN</button>
+                    <button id="language-toggle-it" type="button" data-lang="it" aria-label="Passa all'italiano">IT</button>
+                </div>
+            </div>
         </div>
-    </div>
+    </nav>
 
-    <div class="container">
-        <header>
-            <h1 data-lang-key="headerName">Stefano Siani</h1>
-            <p class="subtitle" data-lang-key="headerSubtitle">Digital Forensics & Incident Response (DFIR) Expert | Cybersecurity Specialist</p>
-        </header>
+    <header class="hero" id="top">
+        <div class="container hero-inner">
+            <!-- <img class="avatar" src="photo.jpg" alt="Stefano Siani" width="160" height="160"> -->
+            <div class="hero-text">
+                <p class="eyebrow">eDiscovery Manager &middot; EY</p>
+                <h1>Stefano Siani</h1>
+                <p class="subtitle">
+                    <span data-l="en">Digital Forensics &amp; Incident Response (DFIR) | eDiscovery | Cybersecurity</span>
+                    <span data-l="it">Esperto in Digital Forensics &amp; Incident Response (DFIR) | eDiscovery | Cybersecurity</span>
+                </p>
+                <p class="location"><i class="fas fa-map-marker-alt" aria-hidden="true"></i> <span data-l="en">Milan, Italy</span><span data-l="it">Milano, Italia</span></p>
+                <div class="hero-links">
+                    <a class="btn btn-primary" href="https://www.linkedin.com/in/steph9009/" target="_blank" rel="noopener noreferrer"><i class="fab fa-linkedin" aria-hidden="true"></i> LinkedIn</a>
+                    <a class="btn" href="https://github.com/steph9009" target="_blank" rel="noopener noreferrer"><i class="fab fa-github" aria-hidden="true"></i> GitHub</a>
+                    <a class="btn" href="#contact"><i class="fas fa-envelope" aria-hidden="true"></i> <span data-l="en">Get in touch</span><span data-l="it">Contattami</span></a>
+                </div>
+            </div>
+        </div>
+    </header>
 
-        <main>
-            <section id="contact">
-                <h2 data-lang-key="contactTitle">Contact</h2>
-                <ul>
-                    <li><i class="fab fa-linkedin"></i> <a href="https://www.linkedin.com/in/steph9009/" target="_blank" rel="noopener noreferrer" data-lang-key="contactLinkedIn">LinkedIn</a></li>
-                    <li><i class="fab fa-github"></i> <a href="https://github.com/steph9009" target="_blank" rel="noopener noreferrer" data-lang-key="contactGitHub">GitHub</a></li>
-                    <li><i class="fab fa-telegram-plane"></i> <a href="https://t.me/steph9009" target="_blank" rel="noopener noreferrer" data-lang-key="contactTelegram">Telegram</a></li>
-                    <li>
-                        <i class="fas fa-envelope"></i>
-                        <button class="contact-reveal" data-contact-type="email" data-lang-key-show="showEmail" data-lang-key-hide="hideEmail" aria-label="Reveal email">Show Email</button>
-                    </li>
-                    <li>
-                        <i class="fas fa-phone"></i>
-                        <button class="contact-reveal" data-contact-type="phone" data-lang-key-show="showPhone" data-lang-key-hide="hidePhone" aria-label="Reveal phone">Show Phone</button>
-                    </li>
+    <main id="main" class="container">
+
+        <!-- ABOUT -->
+        <section id="about">
+            <h2><i class="fas fa-user-shield" aria-hidden="true"></i> <span data-l="en">About me</span><span data-l="it">Profilo</span></h2>
+            <p class="lead" data-l="en">eDiscovery Manager and Technical Consultant in Digital Forensics and Incident Response (DFIR), for private clients, legal entities, and judicial authorities. Certified Expert and Cybersecurity Specialist.</p>
+            <p class="lead" data-l="it">eDiscovery Manager e Consulente Tecnico in Digital Forensics e Incident Response (DFIR), per clienti privati, studi legali e autorità giudiziarie. Esperto certificato e specialista in Cybersecurity.</p>
+            <ul class="stats">
+                <li><strong>5</strong><span data-l="en">certifications</span><span data-l="it">certificazioni</span></li>
+                <li><strong>GASF</strong><span data-l="en">GIAC certified</span><span data-l="it">certificato GIAC</span></li>
+                <li><strong>ISO 27001</strong><span>Lead Auditor</span></li>
+            </ul>
+        </section>
+
+        <!-- EXPERTISE -->
+        <section id="expertise">
+            <h2><i class="fas fa-bullseye" aria-hidden="true"></i> <span data-l="en">Key expertise</span><span data-l="it">Competenze chiave</span></h2>
+            <div class="cards">
+                <div class="card"><i class="fas fa-search" aria-hidden="true"></i><h3>Digital Forensics</h3><p data-l="en">Mobile, computer, server, cloud and network analysis.</p><p data-l="it">Acquisizione e analisi mobile, computer, server, cloud e rete.</p></div>
+                <div class="card"><i class="fas fa-fire-extinguisher" aria-hidden="true"></i><h3>Incident Response</h3><p data-l="en">Full lifecycle, post-incident reconstruction and malware analysis.</p><p data-l="it">Indagini, ricostruzione post-incidente e analisi malware.</p></div>
+                <div class="card"><i class="fas fa-balance-scale" aria-hidden="true"></i><h3>eDiscovery</h3><p data-l="en">Identification, collection, preservation, processing and review.</p><p data-l="it">Identificazione, raccolta, preservazione, processing e review.</p></div>
+                <div class="card"><i class="fas fa-clipboard-check" aria-hidden="true"></i><h3>Audit &amp; Compliance</h3><p data-l="en">ISO 27001, GDPR, NIS2, DORA and CRA.</p><p data-l="it">ISO 27001, GDPR, NIS2, DORA e CRA.</p></div>
+                <!-- <div class="card"><i class="fas fa-bug" aria-hidden="true"></i><h3>VAPT &amp; Risk Assessment</h3><p data-l="en">Vulnerability assessment, penetration testing and risk analysis.</p><p data-l="it">Vulnerability assessment, penetration testing e analisi del rischio.</p></div> -->
+                <div class="card"><i class="fas fa-server" aria-hidden="true"></i><h3><span data-l="en">Hardening &amp; OS artifacts</span><span data-l="it">Hardening e artefatti</span></h3><p data-l="en">System hardening; Windows, macOS and Linux artifacts analysis.</p><p data-l="it">Hardening di reti e sistemi; analisi artefatti Windows, macOS e Linux.</p></div>
+            </div>
+        </section>
+
+        <!-- EXPERIENCE -->
+        <section id="experience">
+            <h2><i class="fas fa-briefcase" aria-hidden="true"></i> <span data-l="en">Work experience</span><span data-l="it">Esperienza professionale</span></h2>
+            <ol class="timeline">
+                <li class="current">
+                    <div class="tl-head">
+                        <h3>eDiscovery Manager <span class="muted">| Forensics &amp; Integrity Services</span></h3>
+                        <span class="date"><span data-l="en">Oct 2025 – Present</span><span data-l="it">ott 2025 – in corso</span></span>
+                    </div>
+                    <p class="org"><a href="https://www.ey.com/it_it" target="_blank" rel="noopener noreferrer">EY S.p.A.</a> · <span data-l="en">Milan, Italy</span><span data-l="it">Milano</span></p>
+                    <!-- <p data-l="en">Supervision of eDiscovery and DFIR projects, managing the full incident response lifecycle, and ensuring regulatory compliance. Responsibilities include data acquisition, preservation, stakeholder reporting, and the administration/maintenance of eDiscovery platforms (Relativity, Nuix).</p>
+                    <p data-l="it">Supervisione di progetti eDiscovery e DFIR, gestione dell'intero ciclo di incident response e garanzia della conformità normativa. Le responsabilità includono acquisizione e preservazione dei dati, reporting agli stakeholder e amministrazione/manutenzione delle piattaforme di eDiscovery (Relativity, Nuix).</p> -->
+                </li>
+                <li>
+                    <div class="tl-head">
+                        <h3>Forensic Manager</h3>
+                        <span class="date"><span data-l="en">Jul 2025 – Oct 2025</span><span data-l="it">lug 2025 – ott 2025</span></span>
+                    </div>
+                    <p class="org"><a href="https://www.bdo.it/it-it/home-it" target="_blank" rel="noopener noreferrer">BDO Advisory S.r.l.</a> · <span data-l="en">Milan, Italy</span><span data-l="it">Milano</span></p>
+                    <!-- <p data-l="en">Developed the DFIR operational policies and protocols for a nascent department. Managed complex forensic analysis (endpoint, server, cloud) and the full incident response lifecycle. Conducted vulnerability assessments, due diligence, post-incident reconstruction, and provided structured reporting to Legal, HR, and Compliance units.</p>
+                    <p data-l="it">Sviluppo delle policy e dei protocolli operativi DFIR per un dipartimento di nuova costituzione. Gestione di analisi forensi complesse (endpoint, server, cloud) e dell'intero ciclo di incident response. Esecuzione di vulnerability assessment, due diligence, ricostruzione post-incidente e reporting strutturato verso le funzioni Legal, HR e Compliance.</p> -->
+                </li>
+                <li>
+                    <div class="tl-head">
+                        <h3>Digital Forensics Expert</h3>
+                        <span class="date"><span data-l="en">Mar 2021 – Jun 2025</span><span data-l="it">mar 2021 – giu 2025</span></span>
+                    </div>
+                    <p class="org"><a href="https://www.bit4law.com" target="_blank" rel="noopener noreferrer">BIT4LAW S.r.l.</a> · Bologna</p>
+                    <!-- <p data-l="en">Technical Consultant and Analyst providing expertise in DFIR, Cybersecurity, and associated Audits for private clients, legal entities, and judicial authorities. Responsibilities included coaching junior analysts and delivering expert-level reporting.</p>
+                    <p data-l="it">Consulente tecnico e analista con competenze in DFIR, Cybersecurity e relativi audit per clienti privati, studi legali e autorità giudiziarie. Tra le responsabilità: coaching degli analisti junior e redazione di relazioni tecniche specialistiche.</p> -->
+                </li>
+                <li>
+                    <div class="tl-head">
+                        <h3>IT Manager</h3>
+                        <span class="date"><span data-l="en">Aug 2016 – Aug 2017</span><span data-l="it">ago 2016 – ago 2017</span></span>
+                    </div>
+                    <p class="org"><a href="https://fb.com/HelicamproSrl/" target="_blank" rel="noopener noreferrer">HelicamPro S.r.l.</a> · Grassobbio (BG)</p>
+                    <!-- <p data-l="en">Management of the corporate network infrastructure and IT systems; digital marketing; system and network administration.</p>
+                    <p data-l="it">Gestione dell'infrastruttura di rete aziendale e dei sistemi IT; digital marketing; amministrazione di sistemi e reti.</p> -->
+                </li>
+                <li>
+                    <div class="tl-head">
+                        <h3>Store Manager</h3>
+                        <span class="date"><span data-l="en">Mar 2011 – Aug 2014</span><span data-l="it">mar 2011 – ago 2014</span></span>
+                    </div>
+                    <p class="org">S.M.C. Communications S.r.l. · Brescia</p>
+                    <!-- <p data-l="en">Managed retail operations, including sales, administration, staff coaching, visual marketing, merchandising, and supervision of the e-commerce platform. Certified First- and Second-Level Technical Support for Apple, Nokia, and Microsoft mobile products and services.</p>
+                    <p data-l="it">Gestione delle attività del punto vendita: vendite, amministrazione, coaching del personale, visual marketing, merchandising e supervisione della piattaforma e-commerce. Supporto tecnico certificato di primo e secondo livello per prodotti e servizi mobile Apple, Nokia e Microsoft.</p> -->
+                </li>
+            </ol>
+        </section>
+
+        <!-- CERTIFICATIONS -->
+        <section id="certifications">
+            <h2><i class="fas fa-certificate" aria-hidden="true"></i> <span data-l="en">Certifications</span><span data-l="it">Certificazioni</span></h2>
+            <div class="cards cert-cards">
+                <article class="card cert">
+                    <span class="badge">SANS · GIAC</span>
+                    <h3>GIAC Advanced Smartphone Forensics (GASF)</h3>
+                    <p class="date"><span data-l="en">Apr 2025</span><span data-l="it">apr 2025</span></p>
+                    <p data-l="en">Android and iOS forensics, filesystem, mobile malware analysis.</p>
+                    <p data-l="it">Android e iOS forensics, filesystem, analisi malware mobile.</p>
+                    <a class="verify" href="https://www.giac.org/certified-professional/Siani-Stefano/243969" target="_blank" rel="noopener noreferrer"><i class="fas fa-external-link-alt" aria-hidden="true"></i> <span data-l="en">Verify</span><span data-l="it">Verifica</span> · ID 243969</a>
+                </article>
+                <article class="card cert">
+                    <span class="badge">Ricta Technologies</span>
+                    <h3>Web Forensic Expert</h3>
+                    <p class="date"><span data-l="en">Jun 2025</span><span data-l="it">giu 2025</span></p>
+                    <p data-l="en">Acquiring and preserving online content as legal digital evidence.</p>
+                    <p data-l="it">Acquisizione e preservazione di contenuti online come prova digitale con valore legale.</p>
+                    <a class="verify" href="https://ricta.io/verify-certificate/?cert_id=CWFE-00230&amp;name=Stefano%20Siani" target="_blank" rel="noopener noreferrer"><i class="fas fa-external-link-alt" aria-hidden="true"></i> <span data-l="en">Verify</span><span data-l="it">Verifica</span></a>
+                </article>
+                <article class="card cert">
+                    <span class="badge">DFIR Training</span>
+                    <h3>Windows Forensic Environment</h3>
+                    <p class="date"><span data-l="en">Jun 2025</span><span data-l="it">giu 2025</span></p>
+                    <p data-l="en">Using software write blocker for evidence acquisition and preservation.</p>
+                    <p data-l="it">Utilizzo di write blocker software per acquisizione e preservazione delle evidenze.</p>
+                    <a class="verify" href="https://app.kajabi.com/certificates/058048a9" target="_blank" rel="noopener noreferrer"><i class="fas fa-external-link-alt" aria-hidden="true"></i> <span data-l="en">Verify</span><span data-l="it">Verifica</span></a>
+                </article>
+                <article class="card cert">
+                    <span class="badge">CSQA Certificazioni</span>
+                    <h3>Lead Auditor ISO/IEC 27001:2022</h3>
+                    <p class="date"><span data-l="en">Feb 2023</span><span data-l="it">feb 2023</span></p>
+                    <p data-l="en">Audit management and Information Security Management Systems (ISMS).</p>
+                    <p data-l="it">Audit e Sistemi di Gestione della Sicurezza delle Informazioni (SGSI).</p>
+                    <a class="verify" href="https://www.csqa.it/it-it/le-nostre-sedi" target="_blank" rel="noopener noreferrer"><i class="fas fa-external-link-alt" aria-hidden="true"></i> <span data-l="en">Verify</span><span data-l="it">Verifica</span></a>
+                </article>
+                <article class="card cert">
+                    <span class="badge">EC-Council</span>
+                    <h3>Computer Forensics Best Practices</h3>
+                    <p class="date"><span data-l="en">Feb 2022</span><span data-l="it">feb 2022</span></p>
+                    <p data-l="en">Best practices and methodologies for digital evidence and forensic analysis.</p>
+                    <p data-l="it">Metodologie per la gestione delle evidenze digitali e l'analisi forense.</p>
+                    <a class="verify" href="https://learn.eccouncil.org/certificate/79bdc05d-2747-4248-a313-426e30b20c43" target="_blank" rel="noopener noreferrer"><i class="fas fa-external-link-alt" aria-hidden="true"></i> <span data-l="en">Verify</span><span data-l="it">Verifica</span></a>
+                </article>
+            </div>
+        </section>
+
+        <!-- EDUCATION -->
+        <section id="education">
+            <h2><i class="fas fa-graduation-cap" aria-hidden="true"></i> <span data-l="en">Education</span><span data-l="it">Istruzione e formazione</span></h2>
+            <ol class="timeline">
+                <li class="current">
+                    <div class="tl-head">
+                        <h3><span data-l="en">The Cybersecurity Professional: Regulatory and Operational Aspects</span><span data-l="it">Il professionista della cybersecurity: aspetti regolamentari e operativi</span></h3>
+                        <span class="date"><span data-l="en">Jun 2025 – Jan 2026</span><span data-l="it">giu 2025 – gen 2026</span></span>
+                    </div>
+                    <p class="org"><a href="https://beccaria.unimi.it/it/didattica/offerta-formativa/corsi-di-perfezionamento/il-professionista-della-cybersecurity-aspetti-regolamentari-e-operativi" target="_blank" rel="noopener noreferrer"><span data-l="en">University of Milan</span><span data-l="it">Università degli Studi di Milano</span></a> · <span data-l="en">Postgraduate course · EQF 7</span><span data-l="it">Corso di perfezionamento · EQF 7</span></p>
+                    <p data-l="en">Operational security and legal compliance. Regulatory frameworks: NIS2, DORA, GDPR and CRA.</p>
+                    <p data-l="it">Sicurezza operativa e conformità normativa. Quadri regolamentari: NIS2, DORA, GDPR e CRA.</p>
+                </li>
+                <li>
+                    <div class="tl-head">
+                        <h3><span data-l="en">Bachelor's Degree in Security of Computer Systems and Networks</span><span data-l="it">Laurea triennale in Sicurezza dei Sistemi e delle Reti Informatiche</span></h3>
+                        <span class="date"><span data-l="en">2017 – Feb 2021</span><span data-l="it">2017 – feb 2021</span></span>
+                    </div>
+                    <p class="org"><a href="https://ssri.cdl.unimi.it/it" target="_blank" rel="noopener noreferrer"><span data-l="en">University of Milan</span><span data-l="it">Università degli Studi di Milano</span></a> · 104/110 · EQF 6</p>
+                    <p data-l="en">Cybersecurity across systems, networks, web and mobile; DFIR, data analysis, computer criminal law, cryptography, databases, software engineering and biometric systems.<br><em>Thesis: Tools for Incident Response as Outlined in the Forensic Readiness Plan.</em></p>
+                    <p data-l="it">Cybersecurity applicata a sistemi, reti, web e mobile; DFIR, analisi dei dati, diritto penale dell'informatica, crittografia, basi di dati, ingegneria del software e sistemi biometrici.<br><em>Tesi: Strumenti per l'Incident Response previsti dal Forensic Readiness Plan.</em></p>
+                </li>
+                <li>
+                    <div class="tl-head">
+                        <h3><span data-l="en">Data Analysis and Environmental Monitoring with RPAS</span><span data-l="it">Analisi dei dati e monitoraggio ambientale con RPAS</span></h3>
+                        <span class="date"><span data-l="en">Nov 2015 – Jul 2016</span><span data-l="it">nov 2015 – lug 2016</span></span>
+                    </div>
+                    <p class="org"><a href="https://www.maxwell.edu.it/" target="_blank" rel="noopener noreferrer">I.I.S.S. "J. C. Maxwell"</a> · <span data-l="en">Milan</span><span data-l="it">Milano</span> · 100/100 · EQF 5</p>
+                    <p data-l="en">Data processing for environmental monitoring and remote sensing; aviation regulations and flight safety.</p>
+                    <p data-l="it">Elaborazione dati per monitoraggio ambientale e telerilevamento; normativa aeronautica e sicurezza del volo.</p>
+                </li>
+            </ol>
+        </section>
+
+        <!-- SKILLS -->
+        <section id="skills">
+            <h2><i class="fas fa-tools" aria-hidden="true"></i> <span data-l="en">Tools &amp; skills</span><span data-l="it">Strumenti e competenze</span></h2>
+            <div class="skill-group">
+                <h3><span data-l="en">Forensic tools</span><span data-l="it">Strumenti forensi</span></h3>
+                <ul class="chips"><li>FTK</li><li>EnCase</li><li>Axiom</li><li>Cellebrite</li><li>Intella</li><li>PhoneLog</li><li>WinFE</li><li>Write blockers</li><li>Linux live</li></ul>
+            </div>
+            <div class="skill-group">
+                <h3><span data-l="en">eDiscovery platforms</span><span data-l="it">Piattaforme eDiscovery</span></h3>
+                <ul class="chips"><li>Relativity</li><li>Nuix</li><li>Microsoft Purview</li><li>Logikcull</li></ul>
+            </div>
+            <div class="skill-group">
+                <h3><span data-l="en">Standards &amp; regulations</span><span data-l="it">Standard e normative</span></h3>
+                <ul class="chips"><li>ISO/IEC 27001</li><li>GDPR</li><li>NIS2</li><li>DORA</li><li>CRA</li></ul>
+            </div>
+            <div class="skill-group">
+                <h3><span data-l="en">Programming &amp; scripting</span><span data-l="it">Programmazione e scripting</span></h3>
+                <ul class="chips"><li>Python</li><li>Go</li><li>Java</li><li>JavaScript</li><li>C</li><li>C++</li></ul>
+            </div>
+            <div class="skill-group">
+                <h3><span data-l="en">Languages</span><span data-l="it">Lingue</span></h3>
+                <ul class="lang-list">
+                    <li><span data-l="en">Italian</span><span data-l="it">Italiano</span> <span class="level"><span data-l="en">Native</span><span data-l="it">Madrelingua</span></span></li>
+                    <li><span data-l="en">English</span><span data-l="it">Inglese</span> <span class="level">B2 – C1</span></li>
+                    <li><span data-l="en">German</span><span data-l="it">Tedesco</span> <span class="level">A1</span></li>
                 </ul>
-                <div id="contact-placeholder-email" class="contact-revealed-info" aria-live="polite"></div>
-                <div id="contact-placeholder-phone" class="contact-revealed-info" aria-live="polite"></div>
-            </section>
+            </div>
+        </section>
 
-            <section id="expertise">
-                <h2 data-lang-key="expertiseTitle">Key Expertise</h2>
-                <ul>
-                    <li data-lang-key="expertise1">Digital Forensics (Mobile, Computer & Network)</li>
-                    <li data-lang-key="expertise2">Incident Response & Malware Analysis</li>
-                    <li data-lang-key="expertise3">Cybersecurity Audits (ISO 27001, GDPR)</li>
-                    <li data-lang-key="expertise4">Vulnerability Assessment & Penetration Testing (VAPT)</li>
-                    <li data-lang-key="expertise5">Network & System Hardening</li>
-                    <li data-lang-key="expertise6">Data Analysis, OS Internals & Artifacts (Windows, macOS, Linux)</li>
-                </ul>
-            </section>
+        <!-- CONTACT -->
+        <section id="contact">
+            <h2><i class="fas fa-paper-plane" aria-hidden="true"></i> <span data-l="en">Contact</span><span data-l="it">Contatti</span></h2>
+            <div class="contact-grid">
+                <a class="contact-item" href="https://www.linkedin.com/in/steph9009/" target="_blank" rel="noopener noreferrer"><i class="fab fa-linkedin" aria-hidden="true"></i> LinkedIn</a>
+                <a class="contact-item" href="https://github.com/steph9009" target="_blank" rel="noopener noreferrer"><i class="fab fa-github" aria-hidden="true"></i> GitHub</a>
+                <a class="contact-item" href="https://t.me/steph9009" target="_blank" rel="noopener noreferrer"><i class="fab fa-telegram-plane" aria-hidden="true"></i> Telegram</a>
+                <button class="contact-item contact-reveal" type="button" data-contact-type="email" aria-expanded="false">
+                    <i class="fas fa-envelope" aria-hidden="true"></i> <span class="reveal-label"></span>
+                </button>
+                <button class="contact-item contact-reveal" type="button" data-contact-type="phone" aria-expanded="false">
+                    <i class="fas fa-phone" aria-hidden="true"></i> <span class="reveal-label"></span>
+                </button>
+            </div>
+            <div id="contact-placeholder-email" class="contact-revealed-info" aria-live="polite"></div>
+            <div id="contact-placeholder-phone" class="contact-revealed-info" aria-live="polite"></div>
+        </section>
+    </main>
 
-            <section id="experience">
-                <h2 data-lang-key="experienceTitle">Work Experience</h2>
-                <article>
-                    <h3 data-lang-key="experience1Title">Digital Forensics Expert</h3>
-                    <p><span data-lang-key="experience1Company">BIT4LAW S.r.l. (Bologna, IT)</span> | <span data-lang-key="experience1Date">March 2021 – Present</span></p>
-                </article>
-                <article>
-                    <h3 data-lang-key="experience2Title">IT Manager</h3>
-                    <p><span data-lang-key="experience2Company">HelicamPro S.r.l. (Grassobbio, IT)</span> | <span data-lang-key="experience2Date">August 2016 – August 2017</span></p>
-                </article>
-                </section>
+    <footer>
+        <p>&copy; <span id="currentYear"></span> Stefano Siani. <span data-l="en">All rights reserved.</span><span data-l="it">Tutti i diritti riservati.</span></p>
+        <p><span data-l="en">This page does not use cookies and respects your privacy.</span><span data-l="it">Questa pagina non utilizza cookie e rispetta la tua privacy.</span></p>
+    </footer>
 
-            <section id="education">
-                <h2 data-lang-key="educationTitle">Education & Certifications</h2>
-                <article>
-                    <h3 data-lang-key="education1Title">GIAC Advanced Smartphone Forensics (GASF)</h3>
-                    <p><span data-lang-key="education1Institution">SANS Institute</span> | Cert. ID: <a href="https://www.giac.org/certified-professional/Siani-Stefano/243969" target="_blank" rel="noopener noreferrer">243969</a> | <span data-lang-key="education1Date">Valid until April 2029</span></p>
-                </article>
-                <article>
-                    <h3 data-lang-key="education2Title">Bachelor's Degree in Security of Computer Systems and Networks</h3>
-                    <p><span data-lang-key="education2Institution">University of Milan</span> | <span data-lang-key="education2Date">February 2021</span></p>
-                </article>
-            </section>
-
-            <section id="programming">
-                <h2 data-lang-key="programmingTitle">Programming & Scripting</h2>
-                <p data-lang-key="programmingSkills">C, C++, Go, Java, JavaScript, Python</p>
-            </section>
-        </main>
-
-        <footer>
-            <p>&copy; <span id="currentYear"></span> Stefano Siani. <span data-lang-key="footerRights">All rights reserved.</span></p>
-            <p data-lang-key="footerPrivacy">This page does not use cookies and respects your privacy.</p>
-        </footer>
-    </div>
-
-    <button id="back-to-top" aria-label="Back to top" data-lang-key-aria-label="backToTopLabel">⬆️</button>
-
+    <button id="back-to-top" type="button" aria-label="Back to top">↑</button>
     <script src="script.js"></script>
 </body>
 </html>

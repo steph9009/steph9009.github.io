@@ -1,295 +1,168 @@
-document.addEventListener('DOMContentLoaded', function() {
-    console.log("DOM completamente caricato e analizzato.");
+document.addEventListener('DOMContentLoaded', function () {
+    'use strict';
 
+    const html = document.documentElement;
     const body = document.body;
-    const themeToggleButton = document.getElementById('theme-toggle');
-    const backToTopButton = document.getElementById('back-to-top');
-    const langToggleEN = document.getElementById('language-toggle-en');
-    const langToggleIT = document.getElementById('language-toggle-it');
-    const contactRevealButtons = document.querySelectorAll('.contact-reveal');
+    const themeToggle = document.getElementById('theme-toggle');
+    const backToTop = document.getElementById('back-to-top');
+    const langButtons = document.querySelectorAll('.language-switcher button');
+    const revealButtons = document.querySelectorAll('.contact-reveal');
 
-    console.log("Elementi base selezionati:", { body, themeToggleButton, backToTopButton, langToggleEN, langToggleIT, contactRevealButtons });
+    // --- Store helpers (localStorage may be unavailable in private mode) ---
+    const store = {
+        get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+        set(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* ignore */ } }
+    };
 
-    // --- 0. Text Translations & Hidden Contacts ---
-    const translations = {
+    // --- UI strings not contained in the HTML ---
+    const ui = {
         en: {
-            pageTitle: "Stefano Siani - DFIR & Cybersecurity",
-            toggleThemeLabel: "Toggle theme",
-            backToTopLabel: "Back to top",
-            headerName: "Stefano Siani",
-            headerSubtitle: "Digital Forensics & Incident Response (DFIR) Expert | Cybersecurity Specialist",
-            contactTitle: "Contact",
-            contactLinkedIn: "LinkedIn",
-            contactGitHub: "GitHub",
-            contactTelegram: "Telegram", // contactWebsite rimosso
-            showEmail: "Show Email",
-            hideEmail: "Hide Email",
-            showPhone: "Show Phone",
-            hidePhone: "Hide Phone",
-            emailLabel: "Email",
-            phoneLabel: "Phone",
-            copiedLabel: "Copied!",
-            errorCopyingLabel: "Error copying",
-            expertiseTitle: "Key Expertise",
-            expertise1: "Digital Forensics (Mobile, Computer & Network)",
-            expertise2: "Incident Response & Malware Analysis",
-            expertise3: "Cybersecurity Audits (ISO 27001, GDPR)",
-            expertise4: "Vulnerability Assessment & Penetration Testing (VAPT)",
-            expertise5: "Network & System Hardening",
-            expertise6: "Data Analysis, OS Internals & Artifacts (Windows, macOS, Linux)",
-            experienceTitle: "Work Experience",
-            experience1Title: "Digital Forensics Expert",
-            experience1Company: "BIT4LAW S.r.l. (Bologna, IT)",
-            experience1Date: "March 2021 – Present",
-            experience2Title: "IT Manager",
-            experience2Company: "HelicamPro S.r.l. (Grassobbio, IT)",
-            experience2Date: "August 2016 – August 2017",
-            educationTitle: "Education & Certifications",
-            education1Title: "GIAC Advanced Smartphone Forensics (GASF)",
-            education1Institution: "SANS Institute",
-            education1Date: "Valid until April 2029",
-            education2Title: "Bachelor's Degree in Security of Computer Systems and Networks",
-            education2Institution: "University of Milan",
-            education2Date: "February 2021",
-            programmingTitle: "Programming & Scripting",
-            programmingSkills: "C, C++, Go, Java, JavaScript, Python",
-            footerRights: "All rights reserved.",
-            footerPrivacy: "This page does not use cookies and respects your privacy."
+            pageTitle: 'Stefano Siani - eDiscovery Manager | DFIR & Cybersecurity',
+            toggleTheme: 'Toggle theme', backToTop: 'Back to top',
+            showEmail: 'Show email', hideEmail: 'Hide email',
+            showPhone: 'Show phone', hidePhone: 'Hide phone',
+            emailLabel: 'Email', phoneLabel: 'Phone',
+            copied: 'Copied!', copyError: 'Copy failed', clickToCopy: 'Click to copy'
         },
         it: {
-            pageTitle: "Stefano Siani - DFIR & Cybersecurity",
-            toggleThemeLabel: "Cambia tema",
-            backToTopLabel: "Torna su",
-            headerName: "Stefano Siani",
-            headerSubtitle: "Esperto in Digital Forensics & Incident Response (DFIR) | Specialista Cybersecurity",
-            contactTitle: "Contatti",
-            contactLinkedIn: "LinkedIn",
-            contactGitHub: "GitHub",
-            contactTelegram: "Telegram", // contactWebsite rimosso
-            showEmail: "Mostra Email",
-            hideEmail: "Nascondi Email",
-            showPhone: "Mostra Telefono",
-            hidePhone: "Nascondi Telefono",
-            emailLabel: "Email",
-            phoneLabel: "Tel",
-            copiedLabel: "Copiato!",
-            errorCopyingLabel: "Errore copia",
-            expertiseTitle: "Competenze Chiave", // MODIFICATO
-            expertise1: "Digital Forensics (Mobile, Computer & Network)",
-            expertise2: "Incident Response & Analisi Malware",
-            expertise3: "Audit sulla Sicurezza Informatica (ISO 27001, GDPR)",
-            expertise4: "Vulnerability Assessment & Penetration Testing (VAPT)",
-            expertise5: "Hardening di Reti & Sistemi",
-            expertise6: "Analisi dei Dati e Artefatti Digitali dei Sistemi Operativi (Windows, macOS, Linux)",
-            experienceTitle: "Esperienza Professionale",
-            experience1Title: "Digital Forensics Expert", // MODIFICATO
-            experience1Company: "BIT4LAW S.r.l. (Bologna, IT)",
-            experience1Date: "Marzo 2021 – Attuale",
-            experience2Title: "IT Manager",
-            experience2Company: "HelicamPro S.r.l. (Grassobbio, IT)",
-            experience2Date: "Agosto 2016 – Agosto 2017",
-            educationTitle: "Istruzione e Certificazioni",
-            education1Title: "GIAC Advanced Smartphone Forensics (GASF)",
-            education1Institution: "SANS Institute",
-            education1Date: "Valida fino a Aprile 2029",
-            education2Title: "Laurea Triennale in Sicurezza dei Sistemi e delle Reti Informatiche",
-            education2Institution: "Università degli Studi di Milano",
-            education2Date: "Febbraio 2021",
-            programmingTitle: "Programmazione & Scripting",
-            programmingSkills: "C, C++, Go, Java, JavaScript, Python",
-            footerRights: "Tutti i diritti riservati.",
-            footerPrivacy: "Questa pagina non utilizza cookie e rispetta la tua privacy."
+            pageTitle: 'Stefano Siani - eDiscovery Manager | DFIR & Cybersecurity',
+            toggleTheme: 'Cambia tema', backToTop: 'Torna su',
+            showEmail: 'Mostra email', hideEmail: 'Nascondi email',
+            showPhone: 'Mostra telefono', hidePhone: 'Nascondi telefono',
+            emailLabel: 'Email', phoneLabel: 'Tel',
+            copied: 'Copiato!', copyError: 'Errore copia', clickToCopy: 'Clicca per copiare'
         }
     };
+
+    // Obfuscated contacts (not present in the HTML source)
     const hiddenContacts = {
-        email: 'm' + 'y' + 's' + 't' + 'e' + 'f' + 'a' + 'n' + 'o' + '@' + 'g' + 'm' + 'a' + 'i' + 'l' + '.' + 'c' + 'o' + 'm',
-        phone: '(+39) ' + '393' + '245' + '4455'
+        email: ['mystefano', 'gmail.com'].join('@'),
+        phone: '(+39) ' + '393' + ' 245' + ' 4455'
     };
 
-    // --- 1. Theme Management ---
-    let currentSystemTheme = 'dark'; // Default if not detectable
-    if (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) {
-        currentSystemTheme = 'light';
-    } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
-        currentSystemTheme = 'dark';
-    }
+    // --- 1. Theme ---
+    const systemTheme = () =>
+        (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) ? 'light' : 'dark';
+    let theme = store.get('theme') || systemTheme();
 
-    let activeTheme = localStorage.getItem('theme') || currentSystemTheme;
-    console.log("Tema iniziale determinato:", activeTheme, "(localStorage:", localStorage.getItem('theme'), ", system:", currentSystemTheme, ")");
-
-
-    function applyTheme(theme) {
-        console.log("Applicazione tema:", theme);
-        if (!body) { console.error("Body element not found!"); return; }
-        if (theme === 'dark') {
-            body.classList.add('dark-mode');
-            body.classList.remove('light-mode');
-            if (themeToggleButton) themeToggleButton.textContent = '☀️';
-        } else {
-            body.classList.add('light-mode');
-            body.classList.remove('dark-mode');
-            if (themeToggleButton) themeToggleButton.textContent = '🌙';
+    function applyTheme(t) {
+        theme = t;
+        body.classList.toggle('dark-mode', t === 'dark');
+        body.classList.toggle('light-mode', t !== 'dark');
+        if (themeToggle) {
+            themeToggle.textContent = t === 'dark' ? '☀️' : '🌙';
         }
-        activeTheme = theme;
     }
-
-    function toggleTheme() {
-        const newTheme = activeTheme === 'dark' ? 'light' : 'dark';
-        console.log("Toggle tema a:", newTheme);
-        applyTheme(newTheme);
-        localStorage.setItem('theme', newTheme);
+    applyTheme(theme);
+    if (themeToggle) {
+        themeToggle.addEventListener('click', () => {
+            applyTheme(theme === 'dark' ? 'light' : 'dark');
+            store.set('theme', theme);
+        });
     }
-
-    applyTheme(activeTheme); // Applica il tema iniziale
-
-    if (themeToggleButton) {
-        themeToggleButton.addEventListener('click', toggleTheme);
-    } else {
-        console.warn("Pulsante toggle tema non trovato.");
-    }
-    
     if (window.matchMedia) {
         window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
-            if (!localStorage.getItem('theme')) {
-                console.log("Preferenza di sistema per il tema (dark query) cambiata.");
-                currentSystemTheme = e.matches ? 'dark' : 'light'; // se la dark query matcha, è dark, altrimenti light
-                applyTheme(currentSystemTheme);
-            }
+            if (!store.get('theme')) applyTheme(e.matches ? 'dark' : 'light');
         });
-        // Non serve un listener separato per light, quello per dark è sufficiente per dedurre lo stato.
     }
 
+    // --- 2. Language ---
+    const browserLang = (navigator.language || 'en').toLowerCase().startsWith('it') ? 'it' : 'en';
+    let lang = store.get('language') || browserLang;
+    const t = (key) => (ui[lang] && ui[lang][key]) || ui.en[key] || key;
 
-    // --- 2. Back to Top Button ---
-    function scrollFunction() {
-        if (backToTopButton) {
-            if (document.body.scrollTop > 100 || document.documentElement.scrollTop > 100) {
-                backToTopButton.style.display = "block";
-            } else {
-                backToTopButton.style.display = "none";
-            }
-        }
-    }
-    window.onscroll = scrollFunction;
-
-    if (backToTopButton) {
-        backToTopButton.addEventListener('click', () => {
-            window.scrollTo({ top: 0, behavior: 'smooth' });
+    function updateRevealLabels() {
+        revealButtons.forEach((btn) => {
+            const type = btn.dataset.contactType;
+            const ph = document.getElementById('contact-placeholder-' + type);
+            const visible = ph && ph.classList.contains('visible');
+            const key = (visible ? 'hide' : 'show') + (type === 'email' ? 'Email' : 'Phone');
+            btn.querySelector('.reveal-label').textContent = t(key);
+            if (visible) renderContact(type, ph);
         });
-    } else {
-        console.warn("Pulsante 'Back to Top' non trovato.");
     }
 
-    // --- 3. Multilingual Functionality ---
-    let currentLanguage = localStorage.getItem('language') || 'en';
-    console.log("Lingua iniziale determinata:", currentLanguage);
+    function setLanguage(l) {
+        lang = ui[l] ? l : 'en';
+        html.lang = lang;
+        document.title = t('pageTitle');
+        store.set('language', lang);
+        if (themeToggle) themeToggle.setAttribute('aria-label', t('toggleTheme'));
+        if (backToTop) backToTop.setAttribute('aria-label', t('backToTop'));
+        langButtons.forEach((b) => {
+            const active = b.dataset.lang === lang;
+            b.classList.toggle('active', active);
+            b.setAttribute('aria-pressed', String(active));
+        });
+        updateRevealLabels();
+    }
+    langButtons.forEach((b) => b.addEventListener('click', () => setLanguage(b.dataset.lang)));
+    setLanguage(lang);
 
-    function getTranslation(lang, key, fallbackText = null) {
-        if (translations[lang] && typeof translations[lang][key] !== 'undefined') {
-            return translations[lang][key];
-        }
-        if (fallbackText !== null) return fallbackText;
-        console.warn(`Traduzione mancante per chiave: ${key} in lingua: ${lang}`);
-        return key; // Ritorna la chiave stessa se non trova nulla
+    // --- 3. Contact reveal & copy ---
+    function renderContact(type, ph, suffix) {
+        const label = t(type === 'email' ? 'emailLabel' : 'phoneLabel');
+        ph.textContent = label + ': ' + hiddenContacts[type] + (suffix ? ' (' + suffix + ')' : '');
+        ph.title = t('clickToCopy');
     }
 
+    revealButtons.forEach((btn) => {
+        const type = btn.dataset.contactType;
+        const ph = document.getElementById('contact-placeholder-' + type);
+        if (!ph || !hiddenContacts[type]) return;
 
-    function setLanguage(lang) {
-        console.log("Impostazione lingua a:", lang);
-        currentLanguage = lang;
-        localStorage.setItem('language', lang);
-        if (document.documentElement) document.documentElement.lang = lang;
-
-        document.querySelectorAll('[data-lang-key]').forEach(el => {
-            el.textContent = getTranslation(lang, el.dataset.langKey, el.textContent); // Passa testo corrente come fallback
+        btn.addEventListener('click', () => {
+            const visible = ph.classList.toggle('visible');
+            btn.setAttribute('aria-expanded', String(visible));
+            if (visible) renderContact(type, ph);
+            updateRevealLabels();
         });
 
-        document.querySelectorAll('[data-lang-key-aria-label]').forEach(el => {
-            el.setAttribute('aria-label', getTranslation(lang, el.dataset.langKeyAriaLabel, el.getAttribute('aria-label')));
-        });
-        
-        contactRevealButtons.forEach(button => {
-            const type = button.dataset.contactType;
-            const placeholderId = `contact-placeholder-${type}`;
-            const placeholder = document.getElementById(placeholderId);
-            const isVisible = placeholder && placeholder.classList.contains('visible');
-            
-            const textKey = isVisible ? button.dataset.langKeyHide : button.dataset.langKeyShow;
-            button.textContent = getTranslation(lang, textKey, button.textContent);
-        });
-
-        if (langToggleEN && langToggleIT) {
-            langToggleEN.classList.toggle('active', lang === 'en');
-            langToggleIT.classList.toggle('active', lang === 'it');
-        }
-        console.log("Lingua impostata:", currentLanguage);
-    }
-
-    if (langToggleEN) {
-        langToggleEN.addEventListener('click', () => setLanguage('en'));
-    } else { console.warn("Pulsante lingua EN non trovato."); }
-
-    if (langToggleIT) {
-        langToggleIT.addEventListener('click', () => setLanguage('it'));
-    } else { console.warn("Pulsante lingua IT non trovato."); }
-    
-    setLanguage(currentLanguage);
-
-
-    // --- 4. Contact Info Enhancements ---
-    contactRevealButtons.forEach(button => {
-        button.addEventListener('click', function() {
-            const type = this.dataset.contactType;
-            const contactValue = hiddenContacts[type];
-            const placeholderId = `contact-placeholder-${type}`;
-            const placeholder = document.getElementById(placeholderId);
-
-            if (!placeholder || typeof contactValue === 'undefined') {
-                console.error("Placeholder o contactValue mancante per tipo:", type);
-                return;
-            }
-
-            const isNowVisible = placeholder.classList.toggle('visible');
-            const textKey = isNowVisible ? this.dataset.langKeyHide : this.dataset.langKeyShow;
-            this.textContent = getTranslation(currentLanguage, textKey, this.textContent);
-
-            if (isNowVisible) {
-                const label = getTranslation(currentLanguage, type === 'email' ? 'emailLabel' : 'phoneLabel');
-                placeholder.textContent = `${label}: ${contactValue}`;
-                placeholder.style.cursor = 'pointer';
-                // placeholder.title = `Copy ${type}`; // Potrebbe essere tradotto
-
-                placeholder.onclick = function() {
-                    navigator.clipboard.writeText(contactValue).then(() => {
-                        const currentPlaceholderText = placeholder.textContent; // Salva il testo corrente
-                        placeholder.textContent = `${label}: ${contactValue} (${getTranslation(currentLanguage, 'copiedLabel')})`;
-                        setTimeout(() => {
-                             if(placeholder.classList.contains('visible')) { // Ripristina solo se ancora visibile
-                                placeholder.textContent = `${label}: ${contactValue}`;
-                             }
-                        }, 2000);
-                    }).catch(err => {
-                        console.error(`Errore nel copiare ${type}: `, err);
-                        placeholder.textContent = `${label}: ${contactValue} (${getTranslation(currentLanguage, 'errorCopyingLabel')})`;
-                    });
-                };
-                // placeholder.style.display = 'inline-block'; // Gestito da classe .visible in CSS
-            } else {
-                // placeholder.textContent = ''; // Gestito da classe .visible in CSS
-                // placeholder.style.display = 'none';
-                placeholder.onclick = null;
-            }
+        ph.addEventListener('click', () => {
+            if (!navigator.clipboard) return;
+            navigator.clipboard.writeText(hiddenContacts[type])
+                .then(() => {
+                    renderContact(type, ph, t('copied'));
+                    setTimeout(() => { if (ph.classList.contains('visible')) renderContact(type, ph); }, 2000);
+                })
+                .catch(() => renderContact(type, ph, t('copyError')));
         });
     });
 
+    // --- 4. Back to top ---
+    function onScroll() {
+        if (backToTop) backToTop.classList.toggle('show', window.scrollY > 300);
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+    if (backToTop) backToTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
 
-    // --- Footer Current Year ---
-    const currentYearSpan = document.getElementById('currentYear');
-    if (currentYearSpan) {
-        currentYearSpan.textContent = new Date().getFullYear();
-    } else {
-        console.warn("Elemento per l'anno corrente non trovato.");
+    // --- 5. Active nav link & reveal-on-scroll ---
+    if ('IntersectionObserver' in window) {
+        const navLinks = document.querySelectorAll('.nav-links a');
+        const sections = document.querySelectorAll('main section[id]');
+        const navObs = new IntersectionObserver((entries) => {
+            entries.forEach((e) => {
+                if (e.isIntersecting) {
+                    navLinks.forEach((a) => a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id));
+                }
+            });
+        }, { rootMargin: '-45% 0px -50% 0px' });
+        sections.forEach((s) => navObs.observe(s));
+
+        const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (!reduce) {
+            const items = document.querySelectorAll('main section');
+            const revObs = new IntersectionObserver((entries, obs) => {
+                entries.forEach((e) => {
+                    if (e.isIntersecting) { e.target.classList.add('in'); obs.unobserve(e.target); }
+                });
+            }, { threshold: 0.08 });
+            items.forEach((el) => { el.classList.add('reveal'); revObs.observe(el); });
+        }
     }
 
-    console.log("Setup script completato.");
+    // --- 6. Footer year ---
+    const year = document.getElementById('currentYear');
+    if (year) year.textContent = new Date().getFullYear();
 });
